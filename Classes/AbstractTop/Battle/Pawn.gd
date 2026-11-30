@@ -1,3 +1,4 @@
+@icon("res://Art/Editor/chess_pawn.svg")
 class_name Pawn extends Node2D
 
 @onready var my_board_layer : BoardLayer = get_parent();

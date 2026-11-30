@@ -9,14 +9,16 @@
 [ext_resource type="Resource" uid="uid://b1lfe84xidhmd" path="res://Data/Testing/Paula.tres" id="6_8teo4"]
 [ext_resource type="Texture2D" uid="uid://samqidq4fbp5" path="res://icon.svg" id="7_6yjxy"]
 
-[node name="Battle" type="Node" unique_id=1224411066 node_paths=PackedStringArray("board")]
+[node name="Battle" type="Node" unique_id=1224411066 node_paths=PackedStringArray("board", "timeline_h_box")]
 script = ExtResource("1_wvl2i")
 board = NodePath("Board")
+timeline_h_box = NodePath("UserInterface/Timeline/TimelineScroll/TimelineHBox")
 metadata/_custom_type_script = "uid://dbkygfuwj43js"
 
 [node name="Board" type="Node2D" parent="." unique_id=1753080817 node_paths=PackedStringArray("layers")]
-position = Vector2(375, 75)
+position = Vector2(375, 100)
 script = ExtResource("2_p46lj")
+grid_pixel_size = 40.0
 layers = {
 0: NodePath("CharacterLayer")
 }
@@ -26,23 +28,158 @@ metadata/_custom_type_script = "uid://7dhjxupkk1wi"
 script = ExtResource("3_2h7oj")
 metadata/_custom_type_script = "uid://dou8obrytvatv"
 
-[node name="Spawnpoint" type="Sprite2D" parent="Board/CharacterLayer" unique_id=277542424]
-position = Vector2(125, 125)
-scale = Vector2(0.64102566, 0.6944444)
+[node name="PaulaSpawn" type="Sprite2D" parent="Board/CharacterLayer" unique_id=277542424]
+position = Vector2(140, 100)
+scale = Vector2(0.51282054, 0.5555556)
 texture = ExtResource("4_u22qb")
 script = ExtResource("4_1samx")
 spawn = ExtResource("6_8teo4")
-board_position = Vector2i(2, 2)
+board_position = Vector2i(3, 2)
 metadata/_custom_type_script = "uid://cu24x3w2svh4x"
 
-[node name="Spawnpoint2" type="Sprite2D" parent="Board/CharacterLayer" unique_id=649119562]
-position = Vector2(375, 175)
-scale = Vector2(0.390625, 0.390625)
+[node name="NessSpawn" type="Sprite2D" parent="Board/CharacterLayer" unique_id=649119562]
+position = Vector2(260, 260)
+scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("7_6yjxy")
 script = ExtResource("4_1samx")
 spawn = ExtResource("5_p46lj")
-board_position = Vector2i(7, 3)
+board_position = Vector2i(6, 6)
 metadata/_custom_type_script = "uid://cu24x3w2svh4x"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=305197505]
 anchor_mode = 0
+
+[node name="UserInterface" type="Control" parent="." unique_id=649685874]
+layout_mode = 3
+anchor_right = 0.998
+anchor_bottom = 1.003
+offset_right = 0.30395508
+offset_bottom = 0.05596924
+
+[node name="CharacterControls" type="Control" parent="UserInterface" unique_id=2121851565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndTurnButton" type="Button" parent="UserInterface/CharacterControls" unique_id=2131223866]
+layout_mode = 0
+offset_left = 1000.0
+offset_top = 575.0
+offset_right = 1125.0
+offset_bottom = 625.0
+text = "End Turn"
+
+[node name="BasicAbilityContainer" type="VSplitContainer" parent="UserInterface/CharacterControls" unique_id=234754165]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 475.0
+offset_right = 125.0
+offset_bottom = 625.0
+pivot_offset = Vector2(-25, -475)
+dragging_enabled = false
+dragger_visibility = 1
+
+[node name="MoveAbilityButton" type="Button" parent="UserInterface/CharacterControls/BasicAbilityContainer" unique_id=7832251]
+layout_mode = 2
+text = "Move"
+
+[node name="BasicAbilityButton" type="Button" parent="UserInterface/CharacterControls/BasicAbilityContainer" unique_id=26655151]
+layout_mode = 2
+text = "Basic"
+
+[node name="SpellsScrollBox" type="ScrollContainer" parent="UserInterface/CharacterControls" unique_id=601838699]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 550.0
+offset_right = 650.0
+offset_bottom = 625.0
+pivot_offset = Vector2(-150, -550)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="UserInterface/CharacterControls/SpellsScrollBox" unique_id=1225373997]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+border_width = 3.0
+editor_only = false
+
+[node name="SpellsHBox" type="HBoxContainer" parent="UserInterface/CharacterControls/SpellsScrollBox" unique_id=260159840]
+layout_mode = 2
+
+[node name="SpellCardExample" type="ReferenceRect" parent="UserInterface/CharacterControls/SpellsScrollBox/SpellsHBox" unique_id=1816201610]
+custom_minimum_size = Vector2(65, 75)
+layout_mode = 2
+border_color = Color(1, 1, 1, 1)
+border_width = 2.0
+
+[node name="PassiveScrollBox" type="ScrollContainer" parent="UserInterface/CharacterControls" unique_id=304091108]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 550.0
+offset_right = 975.0
+offset_bottom = 625.0
+
+[node name="PassiveHBox" type="HBoxContainer" parent="UserInterface/CharacterControls/PassiveScrollBox" unique_id=548106672]
+layout_mode = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="UserInterface/CharacterControls/PassiveScrollBox" unique_id=1228283517]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+border_color = Color(7.70092e-07, 0.59845763, 0.7030629, 1)
+border_width = 3.0
+editor_only = false
+
+[node name="Timeline" type="Control" parent="UserInterface" unique_id=128272398]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.38500002
+offset_bottom = -0.25001526
+
+[node name="CurrentCharacterPanel" type="PanelContainer" parent="UserInterface/Timeline" unique_id=1946905324]
+layout_mode = 0
+offset_left = 25.0
+offset_right = 200.0
+offset_bottom = 175.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UserInterface/Timeline/CurrentCharacterPanel" unique_id=873646449]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="CurrentCharacterLabel" type="RichTextLabel" parent="UserInterface/Timeline/CurrentCharacterPanel/MarginContainer" unique_id=1350970166]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "Current chara
+"
+
+[node name="TimelineScroll" type="ScrollContainer" parent="UserInterface/Timeline" unique_id=638048391]
+layout_mode = 0
+offset_left = 250.0
+offset_right = 1125.0
+offset_bottom = 75.0
+
+[node name="TimelineHBox" type="HBoxContainer" parent="UserInterface/Timeline/TimelineScroll" unique_id=1229513811]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+alignment = 2
+
+[node name="TimelineCharacterCardExample" type="ReferenceRect" parent="UserInterface/Timeline/TimelineScroll/TimelineHBox" unique_id=933967347]
+custom_minimum_size = Vector2(65, 75)
+layout_mode = 2
+border_color = Color(1, 1, 1, 1)
+border_width = 2.0
+
+[node name="ReferenceRect" type="ReferenceRect" parent="UserInterface/Timeline/TimelineScroll" unique_id=355761371]
+z_index = -1
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+border_color = Color(1.1551381e-06, 0.6397323, 0.3649312, 1)
+border_width = 3.0
+editor_only = false
