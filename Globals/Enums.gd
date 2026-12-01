@@ -77,6 +77,7 @@ enum Trigger {
 	GainedStatus, UseConsumable, AllyDies, OnEveryPassingMovementTile,
 }
 
+
 enum XIs {custom,
 basic_attack_damage,
 max_health,

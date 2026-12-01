@@ -169,12 +169,6 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 alignment = 2
 
-[node name="TimelineCharacterCardExample" type="ReferenceRect" parent="UserInterface/Timeline/TimelineScroll/TimelineHBox" unique_id=933967347]
-custom_minimum_size = Vector2(65, 75)
-layout_mode = 2
-border_color = Color(1, 1, 1, 1)
-border_width = 2.0
-
 [node name="ReferenceRect" type="ReferenceRect" parent="UserInterface/Timeline/TimelineScroll" unique_id=355761371]
 z_index = -1
 layout_mode = 2

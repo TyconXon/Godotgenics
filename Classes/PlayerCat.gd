@@ -11,7 +11,7 @@ class Injury:
 	@export var affects: Dictionary[Enums.Stats, int];
 @export var injuries: Array[Injury];
 @export var mutations: Array[Mutation];
-@export_custom(Registry.PROPERTY_HINT_CUSTOM, "res://Data/classes.tres") var levelup_class_pools: Array[StringName]
+@export_custom(Registry.PROPERTY_HINT_CUSTOM, "res://Data/Registries/classes.tres") var levelup_class_pools: Array[StringName]
 
 func get_possible_boons(to_level:int) -> Array[Resource]: ## Returns all possible level-up offerings. Might return an array of: Passive Abilities, active abilities, duplicate only list (for upgrades), or items
 	# TODO: this

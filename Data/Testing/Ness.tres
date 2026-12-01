@@ -17,6 +17,7 @@
 
 [resource]
 script = ExtResource("7_x8hkq")
+levelup_class_pools = Array[StringName]([&"Colorless"])
 collar = ExtResource("2_rbo7b")
 gender = "Male"
 libido = 0.443
