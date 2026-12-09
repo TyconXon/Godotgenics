@@ -27,7 +27,7 @@ var display_name : String :
 @export var equipped_items: Dictionary[Enums.ItemSlots, Item];
 @export var movement_stacks: int = 1 ##How many times this character can use up its movement ability
 @export var basic_stacks: int = 1 ##How many times this character can use up the act slot
-@export var faction: Enums.Factions 
+
 @export var player_owner : int = 0; ## Which player does this count for as an ally?
 @export_enum("Small","Cat","Boss","Object") var type = "Cat";
 @export var inherit_faction: bool ##If the character inherits it's faction from the spawner

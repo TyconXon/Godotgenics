@@ -7,6 +7,7 @@ class_name Unit extends Resource ## Top-level unit class, encompassing character
 @export var visual_scale := Vector2.ONE;
 @export var tile_size := Vector2.ONE;
 @export var layer: Enums.Layers;
+@export var faction: Enums.Factions 
 
 var pawn : Pawn;
 

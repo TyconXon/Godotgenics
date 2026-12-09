@@ -6,11 +6,12 @@ extends Node
 @export_enum("Enemies", "Player", "None") var ambushing := "None";
 
 var _current_turn_index : int = -1;
+var current_turn : Turn;
 var _current_round_index : int = 1;
 
 #@export var run_aways := 0;
 @export var board : Board;
-@export var timeline : Array[Pawn]
+var timeline : Array[Turn]
 @export_group("Nodes")
 @export var timeline_h_box: HBoxContainer
 
@@ -33,6 +34,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action("Select"):
+		print(current_turn.get_character())
 #endregion
 #region Proceedures
 # ---
@@ -45,15 +50,22 @@ func _timeline_setup():
 	print("Setting up the timeline...")
 	var all_characters : Array[Pawn] = all_pawns_from_layer(Enums.Layers.characters)
 	all_characters.sort_custom(func(a:Pawn,b:Pawn):return a.constituent.get_initiative() > b.constituent.get_initiative())
-	timeline = all_characters
+	timeline = [];
+	for pawn:Pawn in all_characters:
+		var thisturn = Turn.new();
+		thisturn.mypawn = pawn;
+		thisturn.is_bonus = false;
+		thisturn.is_player_controlled = pawn.constituent.faction == Enums.Factions.allies;
+		timeline.append(thisturn);
+		
 	_timeline_redisplay()
 	
 func _timeline_redisplay():
 	for a in timeline_h_box.get_children():
 		a.queue_free()
-	for pwn: Pawn in timeline:
+	for pwn: Turn in timeline:
 		var new_card : TextureButton = TextureButton.new();
-		new_card.texture_normal = pwn.constituent.graphics
+		new_card.texture_normal = pwn.get_character().graphics
 		new_card.stretch_mode = TextureButton.STRETCH_SCALE
 		new_card.custom_maximum_size = Vector2(50,50)
 		timeline_h_box.add_child(new_card)
@@ -65,8 +77,8 @@ func _timeline_initiate():
 	
 
 func _timeline_start_turn():
-	var current_pawn : Pawn = timeline[_current_turn_index];
-	var current_chara : Character = current_pawn.constituent;
+	current_turn = timeline[_current_turn_index];
+	var current_chara : Character = current_turn.get_character();
 	
 	print("> Starting " + current_chara.name + "'s turn.")
 	
@@ -75,8 +87,8 @@ func _timeline_start_turn():
 	
 	# Indicate which turn card is current.
 	for card in timeline_h_box.get_children():
-		card.modulate = Color.WHITE;
-	timeline_h_box.get_children()[_current_turn_index].modulate = Color.RED;
+		card.modulate = Color.GRAY;
+	timeline_h_box.get_children()[_current_turn_index].modulate = Color.WHITE;
 
 func _timeline_end_turn():
 	print("> Ending turn;")

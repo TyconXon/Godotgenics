@@ -1,6 +1,6 @@
 class_name Turn extends RefCounted
 var mypawn : Pawn;
-var turnid : int; ## For tracking
+#var turnid : int; ## For tracking
 var turntype : int; ## For use in AI decisions
 var is_bonus := false; ## Slimmer card design
 var is_player_controlled := false;

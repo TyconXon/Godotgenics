@@ -24,7 +24,7 @@ func _draw() -> void:
 	if (get_mouse_to_grid().x >= size.x or get_mouse_to_grid().x < 0) or (get_mouse_to_grid().y >= size.y or get_mouse_to_grid().y < 0):
 		return;
 	var r := Rect2(get_mouse_to_grid()*grid_pixel_size, Vector2(grid_pixel_size,grid_pixel_size));
-	draw_rect(r,Color.AQUA,false)
+	draw_rect(r,Color.WHITE,false)
 	
 
 func get_mouse_to_grid() -> Vector2i:
