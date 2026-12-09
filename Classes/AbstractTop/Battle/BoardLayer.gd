@@ -21,3 +21,10 @@ func initialize_pawns():
 		curchara.position = spwnpoint.board_position * my_board.grid_pixel_size
 		data.append(curchara);
 		add_child(curchara);
+
+func move_pawn(pawn:Pawn,totile:Vector2i) -> bool:
+	for anyone : Pawn in data:
+		if anyone.occupies_tile(totile):
+			return false;
+	
+	return pawn.set_tile_position(totile);

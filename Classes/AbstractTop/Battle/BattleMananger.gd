@@ -36,8 +36,10 @@ func _process(delta: float) -> void:
 	pass
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action("Select"):
-		print(current_turn.get_character())
+	if event.is_action_released("Select"):
+		var curpawn := current_turn.mypawn;
+		var wannatile : Vector2i = board.get_mouse_to_grid();
+		print(curpawn.move(wannatile));
 #endregion
 #region Proceedures
 # ---

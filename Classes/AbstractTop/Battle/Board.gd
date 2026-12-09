@@ -21,7 +21,7 @@ func _draw() -> void:
 					draw_rect(Rect2(Vector2(curx+1,cury) * grid_pixel_size,Vector2(grid_pixel_size, grid_pixel_size)),Color.DARK_GRAY)
 
 	# Mouse square
-	if (get_mouse_to_grid().x >= size.x or get_mouse_to_grid().x < 0) or (get_mouse_to_grid().y >= size.y or get_mouse_to_grid().y < 0):
+	if tile_out_of_bounds(get_mouse_to_grid()):
 		return;
 	var r := Rect2(get_mouse_to_grid()*grid_pixel_size, Vector2(grid_pixel_size,grid_pixel_size));
 	draw_rect(r,Color.WHITE,false)
@@ -30,3 +30,6 @@ func _draw() -> void:
 func get_mouse_to_grid() -> Vector2i:
 	var mxy := get_local_mouse_position();
 	return floor(mxy/grid_pixel_size)
+
+func tile_out_of_bounds(tile:Vector2i) -> bool:
+	return (tile.x >= size.x or tile.x < 0) or (tile.y >= size.y or tile.y < 0);

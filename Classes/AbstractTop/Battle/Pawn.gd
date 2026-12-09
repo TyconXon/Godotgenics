@@ -4,7 +4,7 @@ class_name Pawn extends Node2D
 @onready var my_board_layer : BoardLayer = get_parent();
 @onready var my_board : Board = my_board_layer.my_board;
 
-@export var board_position : Vector2;
+@export var board_position : Vector2i;
 @export var constituent: Unit;
 var graphics_node : Sprite2D;
 
@@ -18,3 +18,16 @@ func _ready() -> void:
 	graphics_node.scale = my_board.vector_grid_pixel_size() / constituent.graphics.get_size()
 	graphics_node.position += my_board.vector_grid_pixel_size() / 2
  
+func move(totile:Vector2i) -> bool:
+	return my_board_layer.move_pawn(self,totile);
+
+func occupies_tile(tile:Vector2i) -> bool: #TODO: Make this work with bigger pawns
+	return board_position == tile;
+
+func set_tile_position(tile:Vector2i) -> bool:
+	if my_board.tile_out_of_bounds(tile): 
+		return false;
+	board_position = tile;
+	position = (my_board.grid_pixel_size * tile)# + ( my_board.vector_grid_pixel_size() / 2);
+	
+	return true
