@@ -67,9 +67,10 @@ func _timeline_redisplay():
 		a.queue_free()
 	for pwn: Turn in timeline:
 		var new_card : TextureButton = TextureButton.new();
-		new_card.texture_normal = pwn.get_character().graphics
-		new_card.stretch_mode = TextureButton.STRETCH_SCALE
-		new_card.custom_maximum_size = Vector2(50,50)
+		new_card.texture_normal = pwn.get_character().graphics;
+		new_card.stretch_mode = TextureButton.STRETCH_SCALE;
+		new_card.custom_maximum_size = Vector2(50,50);
+		new_card.tooltip_text = pwn.get_character().name + "\n" + pwn.get_character().description
 		timeline_h_box.add_child(new_card)
 
 func _timeline_initiate():
@@ -88,10 +89,11 @@ func _timeline_start_turn():
 	$UserInterface/Timeline/CurrentCharacterPanel/MarginContainer/CurrentCharacterLabel.text = current_chara.name;
 	
 	# Indicate which turn card is current.
-	for card in timeline_h_box.get_children():
-		card.modulate = Color.GRAY;
+	for card: TextureButton in timeline_h_box.get_children():
+		card.modulate = Color.DARK_GRAY;
+		card.offset_top = 0;
 	timeline_h_box.get_children()[_current_turn_index].modulate = Color.WHITE;
-
+	timeline_h_box.get_children()[_current_turn_index].offset_top = 5;
 func _timeline_end_turn():
 	print("> Ending turn;")
 	if _current_turn_index + 1 < timeline.size():

@@ -18,7 +18,17 @@ func _ready() -> void:
 	graphics_node.scale = my_board.vector_grid_pixel_size() / constituent.graphics.get_size()
 	graphics_node.position += my_board.vector_grid_pixel_size() / 2
  
-func move(totile:Vector2i) -> bool:
+
+func legally_move_to(tile: Vector2i): ## Reasonably move the pawn following the rules
+	# Check for available movement tokens
+	# Check tile occupancy
+	# Check range
+	pass
+	
+func _pass_over_tile(tile: Vector2i): ## Called every time the pawn passes a tile while moving
+	pass
+
+func move(totile:Vector2i) -> bool: ## Forcefully move me
 	return my_board_layer.move_pawn(self,totile);
 
 func occupies_tile(tile:Vector2i) -> bool: #TODO: Make this work with bigger pawns

@@ -138,3 +138,7 @@ func recieve_trigger(which: Enums.Trigger, context: EffectCallable.EffectContext
 	for passive : Passive in all_of_my_passives:
 		passive.recieve_trigger(which, context)
 	pass
+
+
+
+#region Battle stuff
